@@ -7,7 +7,7 @@ const PORT = process.env.PORT || 3001;
 app.use(express.json());
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok' });
+  res.set('Cache-Control', 'no-store').json({ status: 'ok' });
 });
 
 // GET /tasks — list all tasks

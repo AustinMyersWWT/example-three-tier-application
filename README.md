@@ -66,6 +66,19 @@ The API is not exposed directly, but you can reach it through the web container 
 | POST | `/tasks` | Create a task (`{ "title": "..." }`) |
 | PATCH | `/tasks/:id` | Update a task (`{ "completed": true }` or `{ "title": "..." }`) |
 
+### Environment variables
+
+The application uses the following environment variables:
+
+| Variable | Service | Default | Description |
+|----------|---------|---------|-------------|
+| `PORT` | API | `3001` | Port the Express API server listens on |
+| `PORT` | Web | `3000` | Port the Next.js web server listens on |
+| `DATABASE_URL` | API, Migrate | — | PostgreSQL connection string (required) |
+| `API_URL` | Web | `http://api:3001` | URL to reach the API from the web service |
+
+When running with Docker Compose, these are set in `docker-compose.yml`. For local development outside Docker, you can override them by setting environment variables before running the services.
+
 ## Project structure
 
 ```
